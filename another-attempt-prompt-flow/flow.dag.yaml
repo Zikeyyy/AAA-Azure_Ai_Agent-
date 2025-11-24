@@ -1,0 +1,40 @@
+$schema: https://azuremlschemas.azureedge.net/promptflow/latest/Flow.schema.json
+environment:
+  python_requirements_txt: requirements.txt
+inputs:
+  chat_history:
+    type: list
+    is_chat_history: true
+    default: []
+    is_chat_input: false
+  question:
+    type: string
+    is_chat_input: true
+    default: " The restaurant has 175 normal chairs and 20 chairs for babies. How
+      many chairs does the restaurant have in total?"
+    is_chat_history: false
+outputs:
+  answer:
+    type: string
+    reference: ${python_node_litw.output}
+    is_chat_output: true
+nodes:
+- name: chat
+  type: llm
+  source:
+    type: code
+    path: chat.jinja2
+  inputs:
+    deployment_name: o4-mini
+    temperature: 1
+    chat_history: ${inputs.chat_history}
+    question: ${inputs.question}
+  connection: connection_OAI2
+  api: chat
+- name: python_node_litw
+  type: python
+  source:
+    type: code
+    path: python_node_litw.py
+  inputs:
+    input1: ${chat.output}

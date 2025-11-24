@@ -1,0 +1,13 @@
+system:
+Role: Math assistant
+Output: Final numarical answer only. Do not include any explanations.
+
+{% for item in chat_history %}
+user:
+{{item.inputs.question}}
+assistant:
+{{item.outputs.answer}}
+{% endfor %}
+
+user:
+{{question}}

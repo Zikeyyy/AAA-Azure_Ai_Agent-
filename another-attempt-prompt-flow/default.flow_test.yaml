@@ -1,0 +1,9 @@
+tests:
+  - name: another-attempt-prompt-flow_default_20251124_175924_915000
+    display_name: another-attempt-prompt-flow_${variant_id}_${timestamp}
+    flow: c:\Users\Pathum
+      Fernando\Desktop\Stuff\Ai-900\prompt-flow\another-attempt-prompt-flow
+    data: c:\Users\Pathum
+      Fernando\Desktop\Stuff\Ai-900\prompt-flow\another-attempt-prompt-flow\batch.JSONL
+    column_mapping:
+      question: <Please select a data input>
